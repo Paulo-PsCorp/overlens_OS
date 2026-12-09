@@ -8,8 +8,9 @@ import { Label } from "@/components/ui/label";
 import { HeadingTitle } from "@/components/ui/heading";
 import { FieldError } from "@/components/ui/field";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { createClient } from "@/lib/supabase/client";
 
-type Mode = "login" | "signup";
+type Mode = "login" | "signup" | "forgot";
 
 interface FieldErrors {
   name?: string;
@@ -42,6 +43,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
 
   // Redirect if already logged in
   useEffect(() => {
@@ -53,6 +55,7 @@ export default function LoginPage() {
   function switchMode(newMode: Mode) {
     setMode(newMode);
     setErrors({});
+    setResetSent(false);
   }
 
   const clearError = (field: keyof FieldErrors) =>
@@ -67,7 +70,7 @@ export default function LoginPage() {
     if (mode === "signup" && !name.trim()) next.name = "Preencha seu nome.";
     if (!email.trim()) next.email = "Preencha seu email.";
     else if (!email.includes("@")) next.email = "Informe um email válido.";
-    if (!password) next.password = "Preencha sua senha.";
+    if (mode !== "forgot" && !password) next.password = "Preencha sua senha.";
     else if (mode === "signup" && password.length < 6)
       next.password = "A senha deve ter pelo menos 6 caracteres.";
     setErrors(next);
@@ -76,6 +79,26 @@ export default function LoginPage() {
     if (next.password) return focusField("password");
 
     setSubmitting(true);
+
+    if (mode === "forgot") {
+      // O link do email volta para /auth/redefinir-senha, onde a pessoa
+      // escolhe a senha nova. A resposta é a mesma exista ou não a conta,
+      // para a tela não revelar quais emails estão cadastrados.
+      const { error } = await createClient().auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/redefinir-senha`,
+      });
+      setSubmitting(false);
+      if (error) {
+        setErrors({
+          form: error.status === 429
+            ? "Muitos pedidos seguidos. Aguarde alguns minutos e tente de novo."
+            : "Não foi possível enviar o email. Tente novamente.",
+        });
+      } else {
+        setResetSent(true);
+      }
+      return;
+    }
 
     if (mode === "login") {
       const ok = await login(email, password);
@@ -114,7 +137,11 @@ export default function LoginPage() {
             Overlens
           </HeadingTitle>
           <p className="text-sm text-muted-foreground">
-            {mode === "login" ? "Acesse o Brand System" : "Crie sua conta gratuita"}
+            {mode === "login"
+              ? "Acesse o Brand System"
+              : mode === "signup"
+                ? "Crie sua conta gratuita"
+                : "Enviaremos um link para você criar uma senha nova"}
           </p>
         </div>
 
@@ -158,7 +185,7 @@ export default function LoginPage() {
                 placeholder="seu@email.com"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); clearError("email"); }}
-                autoFocus={mode === "login"}
+                autoFocus={mode !== "signup"}
                 autoComplete="email"
                 aria-invalid={errors.email ? true : undefined}
                 aria-describedby={errors.email ? "email-error" : undefined}
@@ -170,8 +197,20 @@ export default function LoginPage() {
               )}
             </div>
 
+            {mode !== "forgot" && (
             <div className="space-y-1.5">
-              <Label htmlFor="password">Senha</Label>
+              <div className="flex items-baseline justify-between">
+                <Label htmlFor="password">Senha</Label>
+                {mode === "login" && (
+                  <button
+                    type="button"
+                    onClick={() => switchMode("forgot")}
+                    className="text-xs text-muted-foreground hover:text-foreground hover:underline cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+                  >
+                    Esqueci a senha
+                  </button>
+                )}
+              </div>
               <div className="relative">
                 <Input
                   id="password"
@@ -201,20 +240,30 @@ export default function LoginPage() {
                 </FieldError>
               )}
             </div>
+            )}
 
             <Button
               type="submit"
               className="w-full"
               disabled={disabled}
               loading={submitting}
-              loadingText={mode === "login" ? "Entrando…" : "Criando conta…"}
+              loadingText={
+                mode === "login" ? "Entrando…" : mode === "signup" ? "Criando conta…" : "Enviando…"
+              }
             >
-              {mode === "login" ? "Entrar" : "Criar conta"}
+              {mode === "login" ? "Entrar" : mode === "signup" ? "Criar conta" : "Enviar link"}
             </Button>
           </fieldset>
 
           {errors.form && (
             <FieldError className="pl-0 text-center">{errors.form}</FieldError>
+          )}
+
+          {resetSent && (
+            <p role="status" className="text-sm text-muted-foreground text-center">
+              Se existir uma conta com esse email, o link para redefinir a senha
+              chega em alguns minutos. Confira também a caixa de spam.
+            </p>
           )}
         </form>
 
@@ -229,6 +278,17 @@ export default function LoginPage() {
                 className="text-foreground hover:underline cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground"
               >
                 Criar conta
+              </button>
+            </>
+          ) : mode === "forgot" ? (
+            <>
+              Lembrou a senha?{" "}
+              <button
+                type="button"
+                onClick={() => switchMode("login")}
+                className="text-foreground hover:underline cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+              >
+                Voltar para o login
               </button>
             </>
           ) : (
