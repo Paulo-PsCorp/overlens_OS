@@ -244,7 +244,7 @@ function AdminInsightsContent() {
           Este painel é exclusivo para a equipe.
         </p>
         <Link href="/docs" className="mt-2 text-sm text-primary hover:underline">
-          Voltar ao Brand System
+          Voltar ao Brand Doc
         </Link>
       </div>
     );

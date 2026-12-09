@@ -63,7 +63,7 @@ export interface RegistrosConversaLink {
 export function RegistrosSidebar({
   conversas = [],
   backHref = "/docs",
-  backLabel = "Brand System",
+  backLabel = "Brand Doc",
   palette,
 }: {
   conversas?: RegistrosConversaLink[];

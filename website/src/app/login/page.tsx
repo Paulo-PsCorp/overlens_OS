@@ -138,7 +138,7 @@ export default function LoginPage() {
           </HeadingTitle>
           <p className="text-sm text-muted-foreground">
             {mode === "login"
-              ? "Acesse o Brand System"
+              ? "Acesse o Knowledge System"
               : mode === "signup"
                 ? "Crie sua conta gratuita"
                 : "Enviaremos um link para você criar uma senha nova"}

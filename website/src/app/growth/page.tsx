@@ -6,8 +6,8 @@ export default function GrowthIndex() {
 
   return (
     <SystemIndex
-      title="Growth System"
-      heading="Introdução ao Growth System"
+      title="Growth Doc"
+      heading="Introdução ao Growth Doc"
       questions={[
         "Quem é o público da Overlens?",
         "O que é o Atlas?",

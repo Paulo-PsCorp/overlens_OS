@@ -508,11 +508,11 @@ function SegurancaPanel({
 
 const APPS = [
   { name: "Overlens", route: "/plataforma", description: "Ambiente de aprendizado" },
-  { name: "Brand System", route: "/docs", description: "Documentação de marca" },
+  { name: "Brand Doc", route: "/docs", description: "Documentação de marca" },
   { name: "Website", route: "/website", description: "Site institucional" },
   { name: "Pacote Cultural", route: "/pacote", description: "Inspirações e cultura" },
-  { name: "Growth System", route: "/growth", description: "Métricas e crescimento" },
-  { name: "Content System", route: "/estudio", description: "Produção de conteúdo" },
+  { name: "Growth Doc", route: "/growth", description: "Métricas e crescimento" },
+  { name: "Content Doc", route: "/estudio", description: "Produção de conteúdo" },
   { name: "Assets", route: "/assets", description: "Biblioteca de assets digitais" },
   { name: "Mycelium", route: "/mycelium", description: "Feed interno da equipe" },
 ];

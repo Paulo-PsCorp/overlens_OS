@@ -80,7 +80,7 @@ interface SectionMeta {
   icon: LucideIcon;
 }
 
-/* ─── Brand System ─── */
+/* ─── Brand Doc ─── */
 const brandSections: Record<string, SectionMeta> = {
   definição: {
     icon: BookMarked,
@@ -105,7 +105,7 @@ const brandSections: Record<string, SectionMeta> = {
   },
 };
 
-/* ─── Growth System ─── */
+/* ─── Growth Doc ─── */
 const growthSections: Record<string, SectionMeta> = {
   introdução: {
     icon: BookOpen,
@@ -124,7 +124,7 @@ const growthSections: Record<string, SectionMeta> = {
   },
 };
 
-/* ─── Content System (Estúdio Criativo) ─── */
+/* ─── Content Doc (Estúdio Criativo) ─── */
 const contentSections: Record<string, SectionMeta> = {
   "estúdio criativo": {
     icon: Clapperboard,
@@ -260,7 +260,7 @@ const businessSections: Record<string, SectionMeta> = {
   },
 };
 
-/* ─── Product System ─── */
+/* ─── Product Doc ─── */
 const productSections: Record<string, SectionMeta> = {
   sistema: {
     icon: Blocks,
@@ -273,7 +273,7 @@ const productSections: Record<string, SectionMeta> = {
   },
 };
 
-/* ─── Community System ─── */
+/* ─── Community Doc ─── */
 const communitySections: Record<string, SectionMeta> = {
   funcionamento: {
     icon: Boxes,

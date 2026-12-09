@@ -4,8 +4,8 @@ import { SystemIndex } from "@/components/system-index";
 export default function ProductIndex() {
   return (
     <SystemIndex
-      title="Product System"
-      heading="Introdução ao Product System"
+      title="Product Doc"
+      heading="Introdução ao Product Doc"
       questions={[
         "Como funciona o PBL na Overlens?",
         "Por que o projeto é central?",

@@ -16,7 +16,7 @@ export function AccessRestricted({ label }: { label: string }) {
         description={`${label} é exclusivo da equipe Overlens. Se você acha que deveria ter acesso, fale com um administrador.`}
         action={
           <Button asChild>
-            <Link href="/docs">Ir para o Brand System</Link>
+            <Link href="/docs">Ir para o Brand Doc</Link>
           </Button>
         }
       />

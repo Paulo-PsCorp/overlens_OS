@@ -4,8 +4,8 @@ import { SystemIndex } from "@/components/system-index";
 export default function CommunityIndex() {
   return (
     <SystemIndex
-      title="Community System"
-      heading="Introdução ao Community System"
+      title="Community Doc"
+      heading="Introdução ao Community Doc"
       questions={[
         "O que significa ser um Atom?",
         "Como funciona a reputação?",

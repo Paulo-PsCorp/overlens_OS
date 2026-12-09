@@ -60,7 +60,7 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export function AssetsSidebar({
   backHref = "/docs",
-  backLabel = "Brand System",
+  backLabel = "Brand Doc",
   palette,
 }: {
   /** Destino do link "voltar" — o último system visitado (cookie). */

@@ -264,7 +264,7 @@ function OverviewPage() {
               Utilize a busca dentro de cada categoria para localizar ativos específicos. Itens que você usa com frequência podem ser marcados como favoritos para acesso rápido.
             </p>
             <p>
-              Todos os assets seguem as diretrizes documentadas no Brand System. Em caso de dúvida sobre aplicação, consulte a seção correspondente na documentação da marca antes de utilizar qualquer ativo.
+              Todos os assets seguem as diretrizes documentadas no Brand Doc. Em caso de dúvida sobre aplicação, consulte a seção correspondente na documentação da marca antes de utilizar qualquer ativo.
             </p>
           </div>
         </div>

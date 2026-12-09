@@ -36,11 +36,11 @@ import { cn } from "@/lib/utils";
  */
 export const SYSTEMS = [
   { name: "Business Doc", href: "/business", icon: MdInvoiceSolidIcon },
-  { name: "Brand System", href: "/docs", icon: MdDocSolidIcon },
-  { name: "Content System", href: "/estudio", icon: MdCognitionLineIcon },
-  { name: "Growth System", href: "/growth", icon: MdChartLineIcon },
-  { name: "Product System", href: "/product", icon: MdAppsLineIcon },
-  { name: "Community System", href: "/community", icon: MdAllInclusiveLineIcon },
+  { name: "Brand Doc", href: "/docs", icon: MdDocSolidIcon },
+  { name: "Content Doc", href: "/estudio", icon: MdCognitionLineIcon },
+  { name: "Growth Doc", href: "/growth", icon: MdChartLineIcon },
+  { name: "Product Doc", href: "/product", icon: MdAppsLineIcon },
+  { name: "Community Doc", href: "/community", icon: MdAllInclusiveLineIcon },
   { name: "Pacote Cultural", href: "/pacote", icon: MdLibrarySolidIcon },
 ] as const;
 

@@ -7,8 +7,8 @@ export default function EstudioIndex() {
 
   return (
     <SystemIndex
-      title="Content System"
-      heading="Introdução ao Content System"
+      title="Content Doc"
+      heading="Introdução ao Content Doc"
       questions={[
         "Como solicito algo ao Estúdio?",
         "O que é uma Big Idea?",

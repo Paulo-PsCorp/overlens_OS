@@ -35,7 +35,7 @@ export default function NotFound() {
           <div className="flex flex-wrap items-center justify-center gap-2">
             <BackButton fallbackHref="/docs" />
             <Button asChild>
-              <Link href="/docs">Brand System</Link>
+              <Link href="/docs">Brand Doc</Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/chat/new">Conversas</Link>

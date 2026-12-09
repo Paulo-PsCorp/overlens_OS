@@ -4,8 +4,8 @@ import { SystemIndex } from "@/components/system-index";
 export default function DocsIndex() {
   return (
     <SystemIndex
-      title="Brand System"
-      heading="Introdução ao Brand System"
+      title="Brand Doc"
+      heading="Introdução ao Brand Doc"
       questions={[
         "Qual é o posicionamento atual?",
         "O que significa ser um Atom?",

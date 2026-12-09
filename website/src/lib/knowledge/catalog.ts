@@ -42,12 +42,12 @@ export const SYSTEMS: {
   files: () => DocFile[];
   sections: () => DocSection[];
 }[] = [
-  { system: "business_doc", route: "business", label: "Business Document", files: getAllBusinessFlat, sections: getBusinessSections },
-  { system: "brand_system", route: "docs", label: "Brand System", files: getAllDocsFlat, sections: getSections },
-  { system: "growth_system", route: "growth", label: "Growth System", files: getAllGrowthFlat, sections: getGrowthSections },
-  { system: "product_system", route: "product", label: "Product System", files: getAllProductFlat, sections: getProductSections },
-  { system: "community_system", route: "community", label: "Community System", files: getAllCommunityFlat, sections: getCommunitySections },
-  { system: "estudio_criativo", route: "estudio", label: "Content System", files: getAllEstudioFlat, sections: getEstudioSections },
+  { system: "business_doc", route: "business", label: "Business Doc", files: getAllBusinessFlat, sections: getBusinessSections },
+  { system: "brand_system", route: "docs", label: "Brand Doc", files: getAllDocsFlat, sections: getSections },
+  { system: "growth_system", route: "growth", label: "Growth Doc", files: getAllGrowthFlat, sections: getGrowthSections },
+  { system: "product_system", route: "product", label: "Product Doc", files: getAllProductFlat, sections: getProductSections },
+  { system: "community_system", route: "community", label: "Community Doc", files: getAllCommunityFlat, sections: getCommunitySections },
+  { system: "estudio_criativo", route: "estudio", label: "Content Doc", files: getAllEstudioFlat, sections: getEstudioSections },
   { system: "pacote_cultural", route: "pacote", label: "Pacote Cultural", files: getAllPacoteFlat, sections: getPacoteSections },
 ];
 
@@ -131,7 +131,7 @@ function build(): KnowledgeDoc[] {
     const seen = new Set<string>();
     for (const f of files) {
       const id = `${sys.route}/${f.segments.join("/")}`;
-      if (seen.has(id)) continue; // o Content System varre os playbooks duas vezes
+      if (seen.has(id)) continue; // o Content Doc varre os playbooks duas vezes
       seen.add(id);
       const fm = f.frontmatter ?? {};
       const areas = asList(fm.areas).filter(isArea);

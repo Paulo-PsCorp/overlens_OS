@@ -59,7 +59,7 @@ const fallbackIcon = <SmAppsLineIcon />;
 
 export function MyceliumSidebar({
   backHref = "/docs",
-  backLabel = "Brand System",
+  backLabel = "Brand Doc",
   palette,
 }: {
   /** Destino do link "voltar" — o último system visitado (cookie). */

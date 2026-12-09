@@ -99,22 +99,22 @@ const SYSTEMS: Record<SystemSlug, SystemConfig> = {
   product: {
     slug: "product",
     basePath: "/product",
-    title: "Product System",
+    title: "Product Doc",
     subtitle: "Produto & Experiência",
     getNav: () => toNav(getProductSections()),
   },
   community: {
     slug: "community",
     basePath: "/community",
-    title: "Community System",
+    title: "Community Doc",
     subtitle: "Comunidade & Cultura",
     getNav: () => toNav(getCommunitySections()),
   },
   docs: {
     slug: "docs",
     basePath: "/docs",
-    title: "Brand System",
-    subtitle: "Brand System",
+    title: "Brand Doc",
+    subtitle: "Brand Doc",
     getNav: () => toNav(getSections()),
     separatorAfterIndex: 1,
     footerLinks: [{ title: "Pacote Cultural", href: "/pacote" }],
@@ -123,7 +123,7 @@ const SYSTEMS: Record<SystemSlug, SystemConfig> = {
   estudio: {
     slug: "estudio",
     basePath: "/estudio",
-    title: "Content System",
+    title: "Content Doc",
     subtitle: "Playbooks & Conteúdo",
     getNav: getEstudioNav,
     footerLinks: [
@@ -134,7 +134,7 @@ const SYSTEMS: Record<SystemSlug, SystemConfig> = {
   growth: {
     slug: "growth",
     basePath: "/growth",
-    title: "Growth System",
+    title: "Growth Doc",
     subtitle: "Crescimento & Métricas",
     getNav: () => toNav(getGrowthSections()),
   },
@@ -144,7 +144,7 @@ const SYSTEMS: Record<SystemSlug, SystemConfig> = {
     title: "Pacote Cultural",
     subtitle: "Referências & Inspirações",
     getNav: () => toNav(getPacoteSections()),
-    footerLinks: [{ title: "Brand System", href: "/docs" }],
+    footerLinks: [{ title: "Brand Doc", href: "/docs" }],
   },
   "playbook-conteudo": {
     slug: "playbook-conteudo",
@@ -153,7 +153,7 @@ const SYSTEMS: Record<SystemSlug, SystemConfig> = {
     subtitle: "Produção de Conteúdo",
     getNav: () => toNav(getPlaybookConteudoSections()),
     backHref: "/estudio",
-    backLabel: "Content System",
+    backLabel: "Content Doc",
   },
   "playbook-videos": {
     slug: "playbook-videos",
@@ -162,7 +162,7 @@ const SYSTEMS: Record<SystemSlug, SystemConfig> = {
     subtitle: "Edição de Vídeos",
     getNav: () => toNav(getPlaybookVideosSections()),
     backHref: "/estudio",
-    backLabel: "Content System",
+    backLabel: "Content Doc",
   },
 };
 

@@ -29,7 +29,7 @@ export interface User {
 // Staff e admin compartilham todas as permissões, com duas exceções que
 // continuam exclusivas do admin: apagar membros e editar os textos das páginas.
 
-/** Editar o texto das páginas dos systems (Brand System, Content System...). */
+/** Editar o texto das páginas dos systems (Brand Doc, Content Doc...). */
 export function canEditDocs(role: UserRole): boolean {
   return isAdmin(role);
 }
