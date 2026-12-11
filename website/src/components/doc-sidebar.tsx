@@ -33,16 +33,12 @@ import {
   SmArrowForwardIosLineIcon,
   SmArrowOutwardLineIcon,
   SmArrowBackLineIcon,
-  SmFolderLineIcon,
-  SmFolderSolidIcon,
   SmDocLineIcon,
   SmDocSolidIcon,
   SmMessageCircleLineIcon,
   SmMessageCircleSolidIcon,
-  SmRegisteredLineIcon,
 } from "@/components/icons";
-import { useAuth, canAccessRoute, isStaffOrAdmin } from "@/lib/auth";
-import { isOverlensEmail } from "@/lib/route-access";
+import { useAuth, isStaffOrAdmin } from "@/lib/auth";
 import { SidebarProfile } from "@/components/sidebar-profile";
 import { SystemSwitcher } from "@/components/system-switcher";
 import {
@@ -470,10 +466,8 @@ export function SystemSidebar({
 }) {
   const { user } = useAuth();
   const hasMounted = useMounted();
-  const canAccessAssets = hasMounted && user ? canAccessRoute(user.role, "/assets") : false;
   const isAdmin = hasMounted && user ? isStaffOrAdmin(user.role) : false;
   // Atalho de Registros: exclusivo da equipe interna (@overlens.com.br)
-  const isOverlens = hasMounted && user ? isOverlensEmail(user.email) : false;
 
   const params = useParams();
   const pathname = usePathname();
@@ -648,26 +642,6 @@ export function SystemSidebar({
                     para sólido e a cor — cada botão zera o fundo do ghost. */}
                 <div className="flex w-full items-center justify-between">
                   <div className="flex items-center gap-0.5">
-                    {/* Assets some por completo para quem não tem acesso —
-                        um ícone bloqueado só ocupa espaço na barra. */}
-                    {canAccessAssets && (
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon-sm"
-                            asChild
-                            className="group/asset cursor-pointer text-muted-foreground hover:bg-transparent hover:text-foreground"
-                          >
-                            <Link href="/assets" aria-label="Assets da Marca">
-                              <SmFolderLineIcon className="size-6 transition-opacity group-hover/asset:opacity-0" />
-                              <SmFolderSolidIcon className="absolute size-6 opacity-0 transition-opacity group-hover/asset:opacity-100" />
-                            </Link>
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Assets da Marca</TooltipContent>
-                      </Tooltip>
-                    )}
                     {showTabs && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -729,23 +703,6 @@ export function SystemSidebar({
                           </Button>
                         </TooltipTrigger>
                         <TooltipContent>Conversas</TooltipContent>
-                      </Tooltip>
-                    )}
-                    {isOverlens && (
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon-sm"
-                            asChild
-                            className="cursor-pointer text-muted-foreground hover:bg-transparent hover:text-foreground"
-                          >
-                            <Link href="/registros" aria-label="Registros">
-                              <SmRegisteredLineIcon className="size-6" />
-                            </Link>
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Registros</TooltipContent>
                       </Tooltip>
                     )}
                     {/* A lupa fecha o grupo da esquerda; só o "+" fica à direita.

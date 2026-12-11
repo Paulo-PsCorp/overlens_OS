@@ -314,7 +314,7 @@ export async function POST(request: NextRequest) {
       category: "asset",
       title: "Anúncio adicionado",
       description: platform ? `${title} · ${platform}` : title,
-      actionUrl: "/assets/banco-de-anuncios",
+      actionUrl: "/central",
       entityType: "ad",
       entityId: adId,
       metadata: { platform: platform ?? null },

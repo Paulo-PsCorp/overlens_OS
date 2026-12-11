@@ -21,13 +21,11 @@ import { useSidebar } from "@/components/ui/sidebar";
 import {
   SmAdd2LineIcon,
   SmDocLineIcon,
-  SmFolderLineIcon,
   SmGitForkLineIcon,
   SmMessageCircleLineIcon,
   SmRegisteredLineIcon,
   SmSearchLineIcon,
   SmArrowOutwardLineIcon,
-  SmFavoriteLineIcon,
   SmToolSolidIcon,
   SmHelpLineIcon,
 } from "@/components/icons";
@@ -35,7 +33,6 @@ import { useAuth, canAccessRoute } from "@/lib/auth";
 import { useMounted } from "@/lib/use-mounted";
 import { isOverlensEmail } from "@/lib/route-access";
 import { flattenForCitation, type CitableSection } from "@/lib/citable-sections";
-import { assetCategories } from "@/lib/assets";
 import { SYSTEMS, canAccessSystem } from "@/components/system-switcher";
 import { APPS, canAccessApp } from "@/components/app-switcher";
 import { REGISTROS_NAV_ITEMS } from "@/lib/registros-nav";
@@ -536,7 +533,6 @@ export function CommandPalette({
     [sections],
   );
 
-  const canAssets = !!role && canAccessRoute(role, "/assets");
   const canMycelium = !!role && canAccessRoute(role, "/mycelium");
   const canFerramentas = role ? canAccessRoute(role, "/ferramentas") : true;
 
@@ -545,10 +541,6 @@ export function CommandPalette({
     const list: { label: string; href: string; icon: React.ReactNode; shortcut?: string }[] = [
       { label: "Nova conversa", href: "/chat/new", icon: <SmAdd2LineIcon />, shortcut: "Ctrl+Shift+O" },
     ];
-    if (canAssets) {
-      list.push({ label: "Assets da Marca", href: "/assets", icon: <SmFolderLineIcon /> });
-      list.push({ label: "Favoritos", href: "/assets/favoritos", icon: <SmFavoriteLineIcon /> });
-    }
     if (canMycelium) {
       list.push({ label: "Mycelium", href: "/mycelium", icon: <SmGitForkLineIcon /> });
       list.push({ label: "Nova referência", href: "/mycelium/feed?novo=1", icon: <SmAdd2LineIcon /> });
@@ -559,7 +551,7 @@ export function CommandPalette({
       list.push({ label: "Nova marca", href: "/registros/marcas?novo=1", icon: <SmRegisteredLineIcon /> });
     }
     return list;
-  }, [canAssets, canMycelium, isOverlens]);
+  }, [canMycelium, isOverlens]);
 
   const systems = React.useMemo(
     () =>
@@ -696,21 +688,6 @@ export function CommandPalette({
             >
               <SmToolSolidIcon />
               {f.title}
-            </CommandItem>
-          ))}
-        </CommandGroup>
-      )}
-
-      {mode === "search" && canAssets && (
-        <CommandGroup heading="Assets">
-          {assetCategories.map((c) => (
-            <CommandItem
-              key={c.slug}
-              value={`asset ${c.title}`}
-              onSelect={() => go(`/assets/${c.slug}`)}
-            >
-              <SmFolderLineIcon />
-              {c.title}
             </CommandItem>
           ))}
         </CommandGroup>

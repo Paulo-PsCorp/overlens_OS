@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { TopbarApps, TopbarAppsContent, TopbarAppsItem } from "@/components/ui/topbar";
 import { useAuth, canAccessRoute, type UserRole } from "@/lib/auth";
 import {
-  MdFolderSolidIcon,
   MdLanguageLineIcon,
   MdGitForkLineIcon,
 } from "@/components/icons";
@@ -54,7 +53,6 @@ export type AppEntry = {
  */
 export const APPS: AppEntry[] = [
   { name: "Área de Estudos", href: "https://plataforma.overlens.com.br", icon: <OverlensSymbol />, external: true },
-  { name: "Assets", href: "/assets", icon: <MdFolderSolidIcon /> },
   { name: "Mycelium", href: "/mycelium", icon: <MdGitForkLineIcon /> },
   { name: "Website", href: "https://overlens.com.br", icon: <MdLanguageLineIcon />, external: true },
 ];

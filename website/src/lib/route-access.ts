@@ -10,8 +10,8 @@ const ROUTE_ACCESS: Record<UserRole, string[]> = {
   // Staff tem o mesmo alcance de rotas do admin. O que separa os dois não é
   // navegação, e sim duas ações: apagar membros e editar textos (ver
   // `isAdmin` / `canDeleteMembers` / `canEditDocs`).
-  staff: ["/central", "/docs", "/business", "/estudio", "/growth", "/pacote", "/assets", "/plataforma", "/website", "/tru", "/playbook-conteudo", "/playbook-videos", "/ferramentas", "/mycelium", "/admin"],
-  admin: ["/central", "/docs", "/business", "/estudio", "/growth", "/product", "/community", "/pacote", "/assets", "/plataforma", "/website", "/tru", "/playbook-conteudo", "/playbook-videos", "/ferramentas", "/mycelium", "/admin"],
+  staff: ["/central", "/docs", "/business", "/estudio", "/growth", "/pacote", "/plataforma", "/website", "/tru", "/playbook-conteudo", "/playbook-videos", "/ferramentas", "/mycelium", "/admin"],
+  admin: ["/central", "/docs", "/business", "/estudio", "/growth", "/product", "/community", "/pacote", "/plataforma", "/website", "/tru", "/playbook-conteudo", "/playbook-videos", "/ferramentas", "/mycelium", "/admin"],
 };
 
 /** Equipe interna com poderes de gestão (tudo, exceto o que é só de admin). */

@@ -27,10 +27,12 @@ import {
   MdChartLineIcon,
   MdLibrarySolidIcon,
   MdHomeSolidIcon,
+  MdRegisteredLineIcon,
   SmArrowDownIosLineIcon,
   SmCheckLineIcon,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import { isOverlensEmail } from "@/lib/route-access";
 
 /**
  * Sistemas navegáveis pelo seletor da sidebar. A ordem aqui é a ordem exibida.
@@ -78,11 +80,14 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
 
   // A Central usa a sidebar do Brand Doc; o caminho decide qual item fica marcado.
   const onCentral = pathname === "/central" || pathname?.startsWith("/central/");
+  const onRegistros = pathname === "/registros" || pathname?.startsWith("/registros/");
+  const isOverlens = hasMounted && !!user && isOverlensEmail(user.email);
   const current =
     (onCentral ? SYSTEMS.find((s) => s.href === "/central") : undefined) ??
     SYSTEMS.find((s) => basePath === s.href || basePath.startsWith(s.href + "/")) ??
     SYSTEMS.find((s) => s.href === "/docs")!;
-  const CurrentIcon = current.icon;
+  const CurrentIcon = onRegistros ? MdRegisteredLineIcon : current.icon;
+  const currentName = onRegistros ? "Registros" : current.name;
 
   // Liberados primeiro, bloqueados no fim — a ordem relativa de cada grupo
   // continua sendo a de SYSTEMS (Array.prototype.sort é estável).
@@ -94,7 +99,7 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
     <button
       type="button"
       data-slot="system-switcher"
-      aria-label={`Sistema atual: ${current.name}. Trocar de sistema`}
+      aria-label={`Sistema atual: ${currentName}. Trocar de sistema`}
       className={cn(
         "bg-accent/50 dark:bg-input/30 hover:bg-accent dark:hover:bg-input/50 flex h-12 w-full items-center gap-2 rounded-field-sm pl-2.5 pr-2 text-sm text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-foreground [&>svg]:size-6 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:px-0! group-data-[collapsible=icon]:hover:bg-sidebar-accent",
@@ -102,7 +107,7 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
     >
       <CurrentIcon className="text-muted-foreground" />
       <span className="flex-1 text-left group-data-[collapsible=icon]:hidden">
-        {current.name}
+        {currentName}
       </span>
       <SmArrowDownIosLineIcon className="size-5! text-muted-foreground group-data-[collapsible=icon]:hidden" />
     </button>
@@ -116,7 +121,7 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
             <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
           </TooltipTrigger>
           <TooltipContent side="right" align="center">
-            {current.name}
+            {currentName}
           </TooltipContent>
         </Tooltip>
       ) : (
@@ -131,7 +136,7 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
       >
         {ordered.map((system, index) => {
           const allowed = hasAccess(system.href);
-          const isCurrent = system.href === current.href;
+          const isCurrent = !onRegistros && system.href === current.href;
           const SystemIcon = system.icon;
           const isCentral = system.href === "/central";
           return [
@@ -165,6 +170,28 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
                 <SmCheckLineIcon className="size-5 shrink-0" aria-hidden="true" />
               )}
             </DropdownMenuItem>,
+            // Registros mora no drop, logo abaixo da Central (só equipe).
+            isCentral && isOverlens && (
+              <DropdownMenuItem
+                key="/registros"
+                aria-current={onRegistros ? "page" : undefined}
+                className={cn(
+                  "h-10 cursor-pointer pl-1.5 text-muted-foreground",
+                  onRegistros && "bg-accent/50 font-medium text-foreground",
+                )}
+                onSelect={() => {
+                  setOpen(false);
+                  router.push("/registros");
+                }}
+              >
+                <MdRegisteredLineIcon
+                  className={cn("size-5 shrink-0", onRegistros && "text-foreground")}
+                  aria-hidden="true"
+                />
+                <span className="flex-1">Registros</span>
+                {onRegistros && <SmCheckLineIcon className="size-5 shrink-0" aria-hidden="true" />}
+              </DropdownMenuItem>
+            ),
           ];
         })}
       </DropdownMenuContent>

@@ -513,7 +513,6 @@ const APPS = [
   { name: "Pacote Cultural", route: "/pacote", description: "Inspirações e cultura" },
   { name: "Growth Doc", route: "/growth", description: "Métricas e crescimento" },
   { name: "Content Doc", route: "/estudio", description: "Produção de conteúdo" },
-  { name: "Assets", route: "/assets", description: "Biblioteca de assets digitais" },
   { name: "Mycelium", route: "/mycelium", description: "Feed interno da equipe" },
 ];
 
