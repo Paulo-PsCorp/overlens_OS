@@ -447,6 +447,7 @@ export function SystemSidebar({
   adminLinks,
   allSections,
   collapsible,
+  introLabel = "Introdução",
 }: {
   sections: NavSection[];
   basePath: string;
@@ -464,6 +465,8 @@ export function SystemSidebar({
   allSections?: SystemPagesIndex[];
   /** Modo de colapso da Sidebar — `icon` mantém busca e "+" visíveis. */
   collapsible?: "offcanvas" | "icon" | "none";
+  /** Rótulo do primeiro link (a raiz do basePath). */
+  introLabel?: string;
 }) {
   const { user } = useAuth();
   const hasMounted = useMounted();
@@ -476,7 +479,8 @@ export function SystemSidebar({
   const pathname = usePathname();
   const router = useRouter();
   const isAdminRoute = pathname?.startsWith("/admin") ?? false;
-  const rawSlug = params?.slug;
+  // A Central usa `[setor]` no lugar de `[...slug]`.
+  const rawSlug = params?.slug ?? params?.setor;
   const currentSegments: string[] = Array.isArray(rawSlug)
     ? rawSlug
     : rawSlug
@@ -783,7 +787,7 @@ export function SystemSidebar({
                   <SidebarMenuItem className="mt-2">
                     <SidebarMenuButton isActive={currentSegments.length === 0} size="sm" asChild>
                       <Link href={basePath}>
-                        <span>Introdução</span>
+                        <span>{introLabel}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

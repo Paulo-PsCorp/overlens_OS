@@ -9,7 +9,7 @@ import {
   PLANO_MENSAL,
   planoDoMes,
 } from "@/lib/central/plano";
-import { AvisoFonte, Barra, CentralNav, Kpi, Secao, brl, num, pct } from "./_components";
+import { AvisoFonte, Barra, Kpi, Secao, brl, num, pct } from "./_components";
 import { RitmoChart, type PontoRitmo } from "./ritmo-chart";
 
 export const dynamic = "force-dynamic";
@@ -74,10 +74,8 @@ export default async function CentralPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-8">
-      <CentralNav atual="" />
-
       {/* Meta principal */}
-      <section className="mt-8 rounded-2xl border border-border bg-surface-950 p-6 sm:p-8">
+      <section className="rounded-2xl border border-border bg-surface-950 p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
             Meta {META_ANO} · Over Led Growth

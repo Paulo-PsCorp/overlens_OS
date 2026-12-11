@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { SETORES } from "@/lib/central/plano";
 
 const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const NUM = new Intl.NumberFormat("pt-BR");
@@ -15,30 +13,6 @@ export function num(v: number): string {
 
 export function pct(v: number): string {
   return `${(v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
-}
-
-export function CentralNav({ atual }: { atual: string }) {
-  const itens = [{ slug: "", nome: "Visão geral" }, ...SETORES.map((s) => ({ slug: s.slug, nome: s.nome }))];
-  return (
-    <nav aria-label="Setores" className="flex flex-wrap gap-1 border-b border-border pb-3">
-      {itens.map((i) => {
-        const ativo = i.slug === atual;
-        return (
-          <Link
-            key={i.slug || "geral"}
-            href={i.slug ? `/central/${i.slug}` : "/central"}
-            aria-current={ativo ? "page" : undefined}
-            className={cn(
-              "rounded-md px-3 py-1.5 text-sm transition-colors",
-              ativo ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-            )}
-          >
-            {i.nome}
-          </Link>
-        );
-      })}
-    </nav>
-  );
 }
 
 /** Barra de progresso com marca opcional do ritmo planejado. */

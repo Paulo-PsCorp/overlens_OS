@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { resumoCrm } from "@/lib/central/crm";
 import { META_ANO, NOME_FONTE, SETORES } from "@/lib/central/plano";
-import { AvisoFonte, CentralNav, Kpi, Secao, brl, num, pct } from "../_components";
+import { AvisoFonte, Kpi, Secao, brl, num, pct } from "../_components";
 
 export const dynamic = "force-dynamic";
 
@@ -18,9 +18,7 @@ export default async function SetorPage({ params }: { params: Promise<{ setor: s
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-8">
-      <CentralNav atual={setor.slug} />
-
-      <header className="mt-8">
+      <header>
         <h1 className="text-3xl font-semibold tracking-tight">{setor.nome}</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">{setor.resumo}</p>
         <div className="mt-4 flex flex-wrap gap-2">

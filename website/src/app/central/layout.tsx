@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { AppNotifications } from "@/components/app-notifications";
 import { CommandPaletteIconButton } from "@/components/command-palette";
 import { AccessRestricted } from "@/app/_shared/access-restricted";
-import { getSystemConfig } from "@/lib/system-configs";
+import { SETORES } from "@/lib/central/plano";
 import { getSystemsPagesIndex } from "@/lib/palette-index";
 import { createClient } from "@/lib/supabase/server";
 import { isOverlensEmail, isStaffOrAdmin } from "@/lib/route-access";
@@ -35,8 +35,14 @@ export default async function CentralLayout({ children }: { children: React.Reac
     return <AccessRestricted label="A Central da TRU" />;
   }
 
-  const config = getSystemConfig("docs");
-  const nav = config.getNav();
+  // A sidebar da Central lista as páginas da Central, não as do Brand Doc.
+  const nav = SETORES.map((s) => ({
+    slug: s.slug,
+    title: s.nome,
+    segments: [s.slug],
+    files: [{ slug: s.slug, title: s.nome, segments: [s.slug] }],
+    children: [],
+  }));
   await connection();
   const conversations = getChatConversations();
 
@@ -44,13 +50,11 @@ export default async function CentralLayout({ children }: { children: React.Reac
     <SidebarProvider defaultOpen>
       <SystemSidebar
         sections={nav}
-        basePath={config.basePath}
-        title={config.title}
-        subtitle={config.subtitle}
-        separatorAfterIndex={config.separatorAfterIndex}
-        footerLinks={config.footerLinks}
+        basePath="/central"
+        title="Central da TRU"
+        subtitle="Meta, setores e OTE"
+        introLabel="Visão geral"
         conversations={conversations}
-        adminLinks={config.adminLinks}
         allSections={getSystemsPagesIndex()}
       />
       <SidebarInset id="main-content">
