@@ -32,12 +32,12 @@ Os valores de fixo de cada pessoa não ficam na Central: são combinados individ
 
 ## Regras por setor
 
-- [Vendas](/central/documentacao/02-ote-por-setor/01-vendas)
-- [Customer Success](/central/documentacao/02-ote-por-setor/02-customer-success)
-- [Parcerias](/central/documentacao/02-ote-por-setor/03-parcerias)
-- [Produto](/central/documentacao/02-ote-por-setor/04-produto)
-- [Branding e Estúdio](/central/documentacao/02-ote-por-setor/05-branding-e-estudio)
-- [Aquisição e Marketing](/central/documentacao/02-ote-por-setor/06-aquisicao-e-marketing)
+- [Sales-Led Growth](/central/documentacao/02-ote-por-setor/01-vendas)
+- [Success-Led Growth](/central/documentacao/02-ote-por-setor/02-customer-success)
+- [Partner-Led Growth](/central/documentacao/02-ote-por-setor/03-parcerias)
+- [Product-Led Growth](/central/documentacao/02-ote-por-setor/04-produto)
+- [Brand & Content-Led Growth](/central/documentacao/02-ote-por-setor/05-branding-e-estudio)
+- [Paid-Led Growth](/central/documentacao/02-ote-por-setor/06-aquisicao-e-marketing)
 
 ## Incentivos que valem para todos
 
