@@ -39,11 +39,20 @@ export default async function CentralLayout({ children }: { children: React.Reac
 
   // A sidebar da Central lista as páginas da Central, não as do Brand Doc:
   // primeiro os setores, depois a documentação (OTE, metas e políticas).
+  // Na sidebar, cada setor aparece pelo nome do motor de crescimento.
+  const MOTOR_NA_SIDEBAR: Record<string, string> = {
+    vendas: "Sales-Led Growth",
+    cs: "Success-Led Growth",
+    parcerias: "Partner-Led Growth",
+    produto: "Product-Led Growth",
+    "branding-estudio": "Brand & Content-Led Growth",
+    "aquisicao-marketing": "Paid-Led Growth",
+  };
   const setores: NavSection[] = SETORES.map((s) => ({
     slug: s.slug,
-    title: s.nome,
+    title: MOTOR_NA_SIDEBAR[s.slug] ?? s.nome,
     segments: [s.slug],
-    files: [{ slug: s.slug, title: s.nome, segments: [s.slug] }],
+    files: [{ slug: s.slug, title: MOTOR_NA_SIDEBAR[s.slug] ?? s.nome, segments: [s.slug] }],
     children: [],
   }));
   const comPrefixo = (sec: DocSection): NavSection => ({

@@ -79,12 +79,16 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
     canAccessSystem(hasMounted ? user?.role : null, href);
 
   // A Central usa a sidebar do Brand Doc; o caminho decide qual item fica marcado.
-  const onCentral = pathname === "/central" || pathname?.startsWith("/central/");
-  const onRegistros = pathname === "/registros" || pathname?.startsWith("/registros/");
+  const onCentral =
+    pathname === "/central" || pathname?.startsWith("/central/");
+  const onRegistros =
+    pathname === "/registros" || pathname?.startsWith("/registros/");
   const isOverlens = hasMounted && !!user && isOverlensEmail(user.email);
   const current =
     (onCentral ? SYSTEMS.find((s) => s.href === "/central") : undefined) ??
-    SYSTEMS.find((s) => basePath === s.href || basePath.startsWith(s.href + "/")) ??
+    SYSTEMS.find(
+      (s) => basePath === s.href || basePath.startsWith(s.href + "/"),
+    ) ??
     SYSTEMS.find((s) => s.href === "/docs")!;
   const CurrentIcon = onRegistros ? MdRegisteredLineIcon : current.icon;
   const currentName = onRegistros ? "Registros" : current.name;
@@ -140,12 +144,17 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
           const SystemIcon = system.icon;
           const isCentral = system.href === "/central";
           return [
-            !isCentral && index > 0 && ordered[index - 1].href === "/central" && [
-              <DropdownMenuSeparator key="sep-docs" />,
-              <DropdownMenuLabel key="label-docs" className="px-1.5 text-xs font-normal text-muted-foreground">
-                Documentação
-              </DropdownMenuLabel>,
-            ],
+            !isCentral &&
+              index > 0 &&
+              ordered[index - 1].href === "/central" && [
+                <DropdownMenuSeparator key="sep-docs" />,
+                <DropdownMenuLabel
+                  key="label-docs"
+                  className="px-1.5 text-xs font-normal text-muted-foreground"
+                >
+                  Documentação
+                </DropdownMenuLabel>,
+              ],
             <DropdownMenuItem
               key={system.href}
               disabled={!allowed}
@@ -161,39 +170,51 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
               }}
             >
               <SystemIcon
-                className={cn("size-5 shrink-0", isCurrent && "text-foreground")}
+                className={cn(
+                  "size-5 shrink-0",
+                  isCurrent && "text-foreground",
+                )}
                 aria-hidden="true"
               />
               <span className="flex-1">{system.name}</span>
               {/* O fundo sozinho não diferencia do item sob o cursor. */}
               {isCurrent && (
-                <SmCheckLineIcon className="size-5 shrink-0" aria-hidden="true" />
-              )}
-            </DropdownMenuItem>,
-            // Registros mora no drop, logo abaixo da Central (só equipe).
-            isCentral && isOverlens && (
-              <DropdownMenuItem
-                key="/registros"
-                aria-current={onRegistros ? "page" : undefined}
-                className={cn(
-                  "h-10 cursor-pointer pl-1.5 text-muted-foreground",
-                  onRegistros && "bg-accent/50 font-medium text-foreground",
-                )}
-                onSelect={() => {
-                  setOpen(false);
-                  router.push("/registros");
-                }}
-              >
-                <MdRegisteredLineIcon
-                  className={cn("size-5 shrink-0", onRegistros && "text-foreground")}
+                <SmCheckLineIcon
+                  className="size-5 shrink-0"
                   aria-hidden="true"
                 />
-                <span className="flex-1">Registros</span>
-                {onRegistros && <SmCheckLineIcon className="size-5 shrink-0" aria-hidden="true" />}
-              </DropdownMenuItem>
-            ),
+              )}
+            </DropdownMenuItem>,
           ];
         })}
+        {/* Registros fecha o drop, depois da documentação (só equipe). */}
+        {isOverlens && [
+          <DropdownMenuSeparator key="sep-registros" />,
+          <DropdownMenuItem
+            key="/registros"
+            aria-current={onRegistros ? "page" : undefined}
+            className={cn(
+              "h-10 cursor-pointer pl-1.5 text-muted-foreground",
+              onRegistros && "bg-accent/50 font-medium text-foreground",
+            )}
+            onSelect={() => {
+              setOpen(false);
+              router.push("/registros");
+            }}
+          >
+            <MdRegisteredLineIcon
+              className={cn(
+                "size-5 shrink-0",
+                onRegistros && "text-foreground",
+              )}
+              aria-hidden="true"
+            />
+            <span className="flex-1">Registros</span>
+            {onRegistros && (
+              <SmCheckLineIcon className="size-5 shrink-0" aria-hidden="true" />
+            )}
+          </DropdownMenuItem>,
+        ]}
       </DropdownMenuContent>
     </DropdownMenu>
   );
