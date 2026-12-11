@@ -75,7 +75,7 @@ export default async function CentralPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-8">
       {/* Meta principal */}
-      <section className="rounded-2xl border border-border bg-surface-950 p-6 sm:p-8">
+      <section className="pt-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
             Meta {META_ANO} · Over Led Growth
@@ -84,7 +84,7 @@ export default async function CentralPage() {
             {resumo ? `CRM atualizado ${new Date(resumo.gerado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}` : "CRM indisponível"}
           </span>
         </div>
-        <div className="mt-4 text-5xl font-semibold tabular-nums tracking-tight sm:text-7xl">
+        <div className="mt-4 text-5xl font-semibold font-heading uppercase tabular-nums tracking-tight sm:text-7xl">
           {superou ? `+${brl(contratadoTotal - META_TOTAL)}` : brl(falta)}
         </div>
         <p className="mt-2 text-muted-foreground">
@@ -97,7 +97,7 @@ export default async function CentralPage() {
           <div>
             <div className="mb-2 flex justify-between text-sm">
               <span className="font-medium">Contratado</span>
-              <span className="tabular-nums">
+              <span className="font-heading uppercase tabular-nums">
                 {brl(contratadoTotal)} · {pct(contratadoTotal / META_TOTAL)}
               </span>
             </div>
@@ -106,7 +106,7 @@ export default async function CentralPage() {
           <div>
             <div className="mb-2 flex justify-between text-sm">
               <span className="text-muted-foreground">Recebido</span>
-              <span className="tabular-nums text-muted-foreground">
+              <span className="font-heading uppercase tabular-nums text-muted-foreground">
                 {brl(recebidoTotal)} · {pct(recebidoTotal / META_TOTAL)}
               </span>
             </div>
@@ -132,7 +132,7 @@ export default async function CentralPage() {
               <div key={m.id} className="rounded-xl border border-border bg-surface-950 p-5">
                 <div className="text-sm font-medium">{m.nome}</div>
                 <div className="text-xs text-muted-foreground">{m.descricao}</div>
-                <div className="mt-3 text-2xl font-semibold tabular-nums">{brl(valor)}</div>
+                <div className="mt-3 text-2xl font-semibold font-heading uppercase tabular-nums">{brl(valor)}</div>
                 <div className="mb-3 text-xs text-muted-foreground">de {brl(m.meta)} · {pct(valor / m.meta)}</div>
                 <Barra valor={valor} meta={m.meta} tamanho="sm" rotulo={`${m.nome} em relação à meta`} />
                 {m.id === "overpass_b2b" && (
@@ -160,7 +160,7 @@ export default async function CentralPage() {
           <details className="mt-4 text-sm">
             <summary className="cursor-pointer text-muted-foreground">Ver tabela do plano</summary>
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-right tabular-nums">
+              <table className="w-full text-right font-heading uppercase tabular-nums">
                 <thead className="text-xs text-muted-foreground">
                   <tr>
                     <th className="py-1 text-left font-medium">Mês</th>
@@ -193,7 +193,7 @@ export default async function CentralPage() {
           <div className="grid gap-3 sm:grid-cols-3">
             <Link href="/central/vendas" className="rounded-xl border border-border bg-surface-950 p-5 transition-colors hover:bg-surface-900">
               <div className="text-sm font-medium">Vendas</div>
-              <div className="mt-3 text-2xl font-semibold tabular-nums">{num(resumo.vendas.abertos)}</div>
+              <div className="mt-3 text-2xl font-semibold font-heading uppercase tabular-nums">{num(resumo.vendas.abertos)}</div>
               <div className="text-xs text-muted-foreground">negócios abertos no funil</div>
               <div className="mt-2 text-xs text-muted-foreground">
                 {resumo.vendas.ganhos_ano_anterior} ganhos em {META_ANO - 1} · {brl(resumo.vendas.valor_ganho_ano_anterior)}
@@ -201,7 +201,7 @@ export default async function CentralPage() {
             </Link>
             <Link href="/central/cs" className="rounded-xl border border-border bg-surface-950 p-5 transition-colors hover:bg-surface-900">
               <div className="text-sm font-medium">Customer Success</div>
-              <div className="mt-3 text-2xl font-semibold tabular-nums">{num(resumo.cx.contas_ativas)}</div>
+              <div className="mt-3 text-2xl font-semibold font-heading uppercase tabular-nums">{num(resumo.cx.contas_ativas)}</div>
               <div className="text-xs text-muted-foreground">contas ativas · {num(resumo.cx.contas_em_risco)} em risco</div>
               <div className="mt-2 text-xs text-muted-foreground">
                 {vanguardaAVencer.reduce((s, r) => s + r.renovacoes, 0)} Vanguardas a renovar no 1º semestre ·{" "}
@@ -210,7 +210,7 @@ export default async function CentralPage() {
             </Link>
             <Link href="/central/parcerias" className="rounded-xl border border-border bg-surface-950 p-5 transition-colors hover:bg-surface-900">
               <div className="text-sm font-medium">Parcerias</div>
-              <div className="mt-3 text-2xl font-semibold tabular-nums">
+              <div className="mt-3 text-2xl font-semibold font-heading uppercase tabular-nums">
                 {num(Object.values(resumo.parcerias.oportunidades_por_estagio).reduce((s, n) => s + n, 0))}
               </div>
               <div className="text-xs text-muted-foreground">oportunidades no funil</div>

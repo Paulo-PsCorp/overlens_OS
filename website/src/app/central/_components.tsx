@@ -58,7 +58,7 @@ export function Kpi({ rotulo, valor, dica, pendente }: { rotulo: string; valor: 
   return (
     <div className="rounded-xl border border-border bg-surface-950 p-4">
       <div className="text-xs font-medium text-muted-foreground">{rotulo}</div>
-      <div className={cn("mt-1 text-2xl font-semibold tabular-nums", pendente && "text-muted-foreground")}>{valor}</div>
+      <div className={cn("mt-1 text-2xl font-semibold font-heading uppercase tabular-nums", pendente && "text-muted-foreground")}>{valor}</div>
       {dica && <div className="mt-0.5 text-xs text-muted-foreground">{dica}</div>}
     </div>
   );

@@ -61,7 +61,7 @@ export default async function SetorPage({ params }: { params: Promise<{ setor: s
                 </div>
                 <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-surface-950 p-5">
                   <div className="mb-3 text-sm font-medium">Renovações a vencer no 1º semestre de {META_ANO}</div>
-                  <table className="w-full text-sm tabular-nums">
+                  <table className="w-full text-sm font-heading uppercase tabular-nums">
                     <thead className="text-xs text-muted-foreground">
                       <tr>
                         <th className="py-1 text-left font-medium">Mês</th>
