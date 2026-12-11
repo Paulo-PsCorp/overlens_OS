@@ -37,7 +37,7 @@ export function RitmoChart({ dados }: { dados: PontoRitmo[] }) {
           <YAxis
             tickLine={false}
             axisLine={false}
-            width={56}
+            width={80}
             tickFormatter={(v: number) => `R$ ${compacto.format(v)}`}
           />
           <ChartTooltip
