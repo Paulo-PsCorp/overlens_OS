@@ -50,7 +50,7 @@ Os valores de fixo de cada pessoa não ficam na Central: são combinados individ
 - [Success-Led Growth](/central/documentacao/02-ote-por-setor/02-customer-success)
 - [Partner-Led Growth](/central/documentacao/02-ote-por-setor/03-parcerias)
 - [Product-Led Growth](/central/documentacao/02-ote-por-setor/04-produto)
-- [Brand & Content-Led Growth](/central/documentacao/02-ote-por-setor/05-branding-e-estudio)
+- [Brand-Led Growth](/central/documentacao/02-ote-por-setor/05-branding-e-estudio)
 - [Paid-Led Growth](/central/documentacao/02-ote-por-setor/06-aquisicao-e-marketing)
 
 ## Incentivos que valem para todos

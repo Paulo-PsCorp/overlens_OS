@@ -45,7 +45,7 @@ export default async function CentralLayout({ children }: { children: React.Reac
     cs: "Success-Led Growth",
     parcerias: "Partner-Led Growth",
     produto: "Product-Led Growth",
-    "branding-estudio": "Brand & Content-Led Growth",
+    "branding-estudio": "Brand-Led Growth",
     "aquisicao-marketing": "Paid-Led Growth",
   };
   const setores: NavSection[] = SETORES.map((s) => ({
