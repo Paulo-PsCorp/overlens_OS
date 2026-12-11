@@ -24,10 +24,10 @@ interface FieldErrors {
  * (começa com "/" e não com "//", que abriria redirect para outro host).
  */
 function getSafeNext(): string {
-  if (typeof window === "undefined") return "/docs";
+  if (typeof window === "undefined") return "/central";
   const next = new URLSearchParams(window.location.search).get("next");
   if (next && next.startsWith("/") && !next.startsWith("//")) return next;
-  return "/docs";
+  return "/central";
 }
 
 function focusField(id: string) {

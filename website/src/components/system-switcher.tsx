@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useMounted } from "@/lib/use-mounted";
 import { useAuth, canAccessRoute, type UserRole } from "@/lib/auth";
 import { useSidebar } from "@/components/ui/sidebar";
@@ -9,6 +9,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -24,6 +26,7 @@ import {
   MdCognitionLineIcon,
   MdChartLineIcon,
   MdLibrarySolidIcon,
+  MdHomeSolidIcon,
   SmArrowDownIosLineIcon,
   SmCheckLineIcon,
 } from "@/components/icons";
@@ -35,6 +38,7 @@ import { cn } from "@/lib/utils";
  * fechados aparecem desabilitados em vez de serem escondidos.
  */
 export const SYSTEMS = [
+  { name: "Central da TRU", href: "/central", icon: MdHomeSolidIcon },
   { name: "Business Doc", href: "/business", icon: MdInvoiceSolidIcon },
   { name: "Brand Doc", href: "/docs", icon: MdDocSolidIcon },
   { name: "Content Doc", href: "/estudio", icon: MdCognitionLineIcon },
@@ -63,6 +67,7 @@ export function canAccessSystem(
 
 export function SystemSwitcher({ basePath }: { basePath: string }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { user } = useAuth();
   const hasMounted = useMounted();
   const { state } = useSidebar();
@@ -71,7 +76,10 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
   const hasAccess = (href: string) =>
     canAccessSystem(hasMounted ? user?.role : null, href);
 
+  // A Central usa a sidebar do Brand Doc; o caminho decide qual item fica marcado.
+  const onCentral = pathname === "/central" || pathname?.startsWith("/central/");
   const current =
+    (onCentral ? SYSTEMS.find((s) => s.href === "/central") : undefined) ??
     SYSTEMS.find((s) => basePath === s.href || basePath.startsWith(s.href + "/")) ??
     SYSTEMS.find((s) => s.href === "/docs")!;
   const CurrentIcon = current.icon;
@@ -121,11 +129,18 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
         // viraria uma mancha — por isso o valor sobe só no escuro.
         className="w-(--radix-dropdown-menu-trigger-width) min-w-[220px] bg-surface-950 shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.75)]"
       >
-        {ordered.map((system) => {
+        {ordered.map((system, index) => {
           const allowed = hasAccess(system.href);
           const isCurrent = system.href === current.href;
           const SystemIcon = system.icon;
-          return (
+          const isCentral = system.href === "/central";
+          return [
+            !isCentral && index > 0 && ordered[index - 1].href === "/central" && [
+              <DropdownMenuSeparator key="sep-docs" />,
+              <DropdownMenuLabel key="label-docs" className="px-1.5 text-xs font-normal text-muted-foreground">
+                Documentação
+              </DropdownMenuLabel>,
+            ],
             <DropdownMenuItem
               key={system.href}
               disabled={!allowed}
@@ -149,8 +164,8 @@ export function SystemSwitcher({ basePath }: { basePath: string }) {
               {isCurrent && (
                 <SmCheckLineIcon className="size-5 shrink-0" aria-hidden="true" />
               )}
-            </DropdownMenuItem>
-          );
+            </DropdownMenuItem>,
+          ];
         })}
       </DropdownMenuContent>
     </DropdownMenu>

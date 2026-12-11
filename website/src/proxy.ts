@@ -28,7 +28,7 @@ export async function proxy(request: NextRequest) {
       const next = request.nextUrl.searchParams.get("next");
       url.search = "";
       url.pathname =
-        next && next.startsWith("/") && !next.startsWith("//") ? next : "/docs";
+        next && next.startsWith("/") && !next.startsWith("//") ? next : "/central";
       const redirect = NextResponse.redirect(url);
       // Forward session cookies so refreshed tokens aren't lost
       supabaseResponse.cookies.getAll().forEach((cookie) => {
