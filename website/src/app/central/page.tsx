@@ -132,13 +132,13 @@ export default async function CentralPage() {
               : "CRM indisponível"}
           </span>
         </div>
-        <div className="mt-4 font-heading text-6xl font-semibold uppercase tabular-nums tracking-tight text-surface-white sm:text-8xl">
-          {superou ? `+${brl(contratadoTotal - META_TOTAL)}` : brl(falta)}
+        <div className="mt-4 font-heading text-7xl font-normal uppercase leading-none tabular-nums tracking-tight text-surface-white sm:text-9xl">
+          {brl(contratadoTotal)}
         </div>
         <p className="mt-3 text-lg text-surface-300">
           {superou
-            ? `acima da meta de ${brl(META_TOTAL)}. A meta foi superada.`
-            : `faltam para ${brl(META_TOTAL)} em contratos fechados em ${META_ANO}.`}
+            ? `em contratos fechados em ${META_ANO}. A meta de ${brl(META_TOTAL)} foi superada em ${brl(contratadoTotal - META_TOTAL)}.`
+            : `de ${brl(META_TOTAL)} em contratos fechados em ${META_ANO}. Faltam ${brl(falta)}.`}
         </p>
 
         <div className="mt-8 space-y-5">
@@ -164,7 +164,7 @@ export default async function CentralPage() {
                 {brl(recebidoTotal)} · {pct(recebidoTotal / META_TOTAL)}
               </span>
             </div>
-            <Barra valor={recebidoTotal} meta={META_TOTAL} tamanho="sm" cor="var(--viz-3)" rotulo="Recebido em relação à meta" />
+            <Barra valor={recebidoTotal} meta={META_TOTAL} tamanho="lg" cor="var(--viz-3)" rotulo="Recebido em relação à meta" />
           </div>
         </div>
 
