@@ -34,7 +34,7 @@ export function Barra({
 }) {
   const p = meta > 0 ? Math.min(valor / meta, 1) : 0;
   const r = ritmo !== undefined && meta > 0 ? Math.min(ritmo / meta, 1) : undefined;
-  const h = tamanho === "lg" ? "h-5" : tamanho === "md" ? "h-3" : "h-2";
+  const h = tamanho === "lg" ? "h-2.5" : tamanho === "md" ? "h-3" : "h-2";
   return (
     <div
       role="progressbar"
