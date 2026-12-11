@@ -787,3 +787,21 @@
   pointer-events: none;
 }
 .doc-editor ::selection { background: var(--primary); color: var(--primary-foreground); }
+
+/* Central da TRU: paleta categórica dos gráficos (referência validada pela skill de dataviz:
+   ordem fixa, CVD e contraste aprovados nos dois temas). A cor segue o motor, nunca a posição:
+   1 Vanguarda · 2 Overpass B2B · 3 Overpass B2C · 4 Atlas. */
+.central-viz {
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+  --viz-4: #f2a600;
+  --viz-outros: #8a8a8a;
+}
+.dark .central-viz {
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+  --viz-outros: #6b6b6b;
+}

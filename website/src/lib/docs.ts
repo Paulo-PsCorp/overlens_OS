@@ -615,3 +615,28 @@ function flattenFiles(sections: DocSection[]): DocFile[] {
   walk(sections);
   return result;
 }
+
+// ─── Central da TRU (documentação: OTE, metas, políticas) ─
+
+const CENTRAL_DIR = resolveTRU("central");
+let _centralCache: DocSection[] | null = null;
+
+export function getCentralSections(): DocSection[] {
+  if (_centralCache) return _centralCache;
+  _centralCache = scanContentDir(CENTRAL_DIR);
+  return _centralCache;
+}
+
+export function getCentralDocBySegments(
+  segments: string[]
+): { file: DocFile; section: DocSection; breadcrumbs: DocSection[] } | null {
+  return resolveSegments(getCentralSections(), segments);
+}
+
+export function getAllCentralSegments(): string[][] {
+  return flattenSegments(getCentralSections());
+}
+
+export function getAllCentralFlat(): DocFile[] {
+  return flattenFiles(getCentralSections());
+}

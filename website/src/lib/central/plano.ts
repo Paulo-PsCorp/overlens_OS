@@ -7,10 +7,19 @@ export const META_TOTAL = 10_000_000;
 
 export type MotorId = "vanguarda" | "overpass_b2b" | "overpass_b2c";
 
-export const MOTORES: { id: MotorId; nome: string; meta: number; descricao: string }[] = [
-  { id: "vanguarda", nome: "Vanguarda", meta: 4_500_000, descricao: "Atlas → Vanguarda" },
-  { id: "overpass_b2b", nome: "Overpass B2B", meta: 4_500_000, descricao: "Licenças para empresas" },
-  { id: "overpass_b2c", nome: "Overpass B2C", meta: 1_000_000, descricao: "Assinaturas individuais" },
+/** Cor de cada motor nos gráficos (paleta `.central-viz` em globals.css). A cor segue o motor. */
+export const COR_MOTOR = {
+  vanguarda: "var(--viz-1)",
+  overpass_b2b: "var(--viz-2)",
+  overpass_b2c: "var(--viz-3)",
+  atlas: "var(--viz-4)",
+  outros: "var(--viz-outros)",
+} as const;
+
+export const MOTORES: { id: MotorId; nome: string; meta: number; descricao: string; cor: string }[] = [
+  { id: "vanguarda", nome: "Vanguarda", meta: 4_500_000, descricao: "Atlas → Vanguarda", cor: COR_MOTOR.vanguarda },
+  { id: "overpass_b2b", nome: "Overpass B2B", meta: 4_500_000, descricao: "Licenças para empresas", cor: COR_MOTOR.overpass_b2b },
+  { id: "overpass_b2c", nome: "Overpass B2C", meta: 1_000_000, descricao: "Assinaturas individuais", cor: COR_MOTOR.overpass_b2c },
 ];
 
 /** Ritmo planejado (contratado) por mês, cenário sazonal. Índice 0 = janeiro. */

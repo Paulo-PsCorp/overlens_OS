@@ -11,6 +11,8 @@ import { AppNotifications } from "@/components/app-notifications";
 import { CommandPaletteIconButton } from "@/components/command-palette";
 import { AccessRestricted } from "@/app/_shared/access-restricted";
 import { SETORES } from "@/lib/central/plano";
+import { getCentralSections, type DocSection } from "@/lib/docs";
+import type { NavSection } from "@/components/doc-sidebar";
 import { getSystemsPagesIndex } from "@/lib/palette-index";
 import { createClient } from "@/lib/supabase/server";
 import { isOverlensEmail, isStaffOrAdmin } from "@/lib/route-access";
@@ -35,14 +37,23 @@ export default async function CentralLayout({ children }: { children: React.Reac
     return <AccessRestricted label="A Central da TRU" />;
   }
 
-  // A sidebar da Central lista as páginas da Central, não as do Brand Doc.
-  const nav = SETORES.map((s) => ({
+  // A sidebar da Central lista as páginas da Central, não as do Brand Doc:
+  // primeiro os setores, depois a documentação (OTE, metas e políticas).
+  const setores: NavSection[] = SETORES.map((s) => ({
     slug: s.slug,
     title: s.nome,
     segments: [s.slug],
     files: [{ slug: s.slug, title: s.nome, segments: [s.slug] }],
     children: [],
   }));
+  const comPrefixo = (sec: DocSection): NavSection => ({
+    slug: sec.slug,
+    title: sec.title,
+    segments: ["documentacao", ...sec.segments],
+    files: sec.files.map((f) => ({ slug: f.slug, title: f.title, segments: ["documentacao", ...f.segments] })),
+    children: sec.children.map(comPrefixo),
+  });
+  const nav = [...setores, ...getCentralSections().map(comPrefixo)];
   await connection();
   const conversations = getChatConversations();
 
@@ -54,6 +65,7 @@ export default async function CentralLayout({ children }: { children: React.Reac
         title="Central da TRU"
         subtitle="Meta, setores e OTE"
         introLabel="Visão geral"
+        separatorAfterIndex={SETORES.length - 1}
         conversations={conversations}
         allSections={getSystemsPagesIndex()}
       />
